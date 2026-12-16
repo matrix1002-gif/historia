@@ -736,7 +736,7 @@ gaule|1|Comment les Grecs appellent-ils les peuples celtes ?|Keltoi|Galli|German
 gaule|1|Comment les Romains appellent-ils les Gaulois ?|Galli|Keltoi|Helvetii|Franci|Pour les Romains, ce sont les Galli, les « Gaulois ».
 gaule|1|Dans quel pays actuel se trouve le site de La Tène ?|La Suisse|L'Autriche|L'Italie|L'Allemagne|La Tène, en Suisse, donne son nom à la seconde grande phase celte.
 gaule|1|Comment s'appellent les larges pantalons portés par les Gaulois ?|Les braies|Les toges|Les sandales|Les capes|Le Midi sera même surnommé la « Gaule à braies ».
-gaule|1|Selon le géographe grec Strabon, quel produit de la Gaule est exporté jusqu'en Italie ?|Le jambon salé|Le vin|Les olives|Le blé|Strabon décrit ce commerce de jambon salé.
+gaule|1|Qu'échangent les chefs gaulois contre le vin apporté par les marchands méditerranéens ?|Des métaux, des vivres et des esclaves|Des tissus de soie et des épices|De l'ivoire et des perles|Des armures et des chevaux de guerre|Les marchands repartent avec ces produits, et le vin devient un signe de prestige.
 gaule|1|Quelle est l'activité de la plupart des Gaulois ?|Ils sont paysans|Ils sont guerriers à plein temps|Ils sont marins|Ils sont prêtres|Ils cultivent des céréales et élèvent bovins, moutons et porcs.
 gaule|1|Où la dame de Vix est-elle enterrée vers 500 av. J.-C. ?|Sur le mont Lassois, près de Châtillon-sur-Seine|Sur le mont Beuvray|Dans le port de Marseille|Près de Delphes|Cette tombe princière a été fouillée en 1953.
 gaule|1|Quelle est la contenance approximative du cratère de Vix ?|Environ 1 100 litres|Environ 11 litres|Environ 110 litres|Environ 100 000 litres|Ce vase de bronze mesure 1,64 m de haut.

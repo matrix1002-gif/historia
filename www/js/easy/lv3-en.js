@@ -1,6 +1,7 @@
 /* Historia - chapter questions, all drawn from the lessons. Line: era|chapter|question|correct|wrong1|wrong2|wrong3|explanation */
 window.HISTORIA_LV = `gaule|1|Which metal were the Celts skilled at working?|Iron|Plastic|Aluminium|Glass|Celtic smiths made swords, tools and iron-rimmed wheels.
 gaule|1|Which famous object did the Celts wear around the neck?|The torc|The tie|The scarf|The cross|A torc is a rigid metal necklace.
+gaule|1|What do Gallic chiefs trade for the wine brought by Mediterranean merchants?|Metals, food and slaves|Silk fabrics and spices|Ivory and pearls|Armour and war horses|The merchants leave with these goods, and wine becomes a sign of prestige.
 gaule|1|What is the name of the great Celtic culture of the early Iron Age?|Hallstatt|Rome|Sparta|Carthage|Hallstatt is a famous site in Austria.
 gaule|1|What did the Gauls make with iron for their chariots?|Wheel rims|Engines|Windows|Tyres|Iron-rimmed wheels ran better.
 gaule|2|Which plant did the Greeks of Marseille introduce to the Gauls?|The vine|The potato|Maize|The tomato|The Greeks brought wine and the olive tree.
