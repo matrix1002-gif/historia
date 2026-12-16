@@ -64,7 +64,7 @@ carolingiens|6|Which date marks Charlemagne's imperial coronation?|Christmas 800
 carolingiens|6|Which pope crowned Charlemagne?|Leo III|Urban II|Gregory VII|Pius VII|In Saint Peter's basilica.
 carolingiens|6|What title did Charlemagne receive?|Emperor|Duke|Count|Pope|He revived the title of Western emperor.
 carolingiens|6|In which city did his coronation take place?|Rome|Paris|Reims|Aachen|It is the pope's city.
-carolingiens|7|Which script was created at this time?|Carolingian minuscule|Hieroglyphs|Cuneiform|Runes|It is the origin of our letters.
+carolingiens|7|Which script is developed around Alcuin and Charlemagne's palace school?|Carolingian minuscule|Hieroglyphs|Cuneiform|Runes|It is the origin of our letters.
 carolingiens|8|What are the emperor's envoys called?|The missi dominici|The troubadours|The knights|The druids|They inspected the empire.
 carolingiens|8|What is a large Carolingian farming estate called?|A villa|A cathedral|An abbey|A fortress|It included fields and workshops.
 carolingiens|8|What were the divisions of the empire called?|Counties|Departments|Regions|Roman provinces|Each county was run by a count.
@@ -591,7 +591,7 @@ carolingiens|2|Which queen, of humble origin, married the king of Neustria Chilp
 carolingiens|2|Which Visigothic princess married the king of Austrasia Sigebert?|Brunhild|Fredegund|Radegund|Clotilda|Her sister had married Chilperic.
 carolingiens|2|Who was assassinated in 575?|Sigebert|Chilperic|Dagobert|Clotaire II|Chroniclers blamed Fredegund.
 carolingiens|2|How did Brunhild die, according to the accounts?|Tied to an untamed horse|Poisoned|Beheaded|Drowned|Clotaire II had her die horribly.
-carolingiens|2|Who made and unmade kings at this time?|The aristocrats|The peasants|The merchants|The monks|It was a constant of the age.
+carolingiens|2|Under the Merovingians, who made and unmade kings?|The aristocrats|The peasants|The merchants|The monks|It was a constant of the age.
 carolingiens|2|What did long hair mean for Merovingian princes?|An emblem of their rank|A sign of mourning|A mark of slavery|A religious sign|Others cut their hair.
 carolingiens|2|What did cutting a prince's hair mean?|Depriving him of his rights to the throne|Honouring him|Marrying him|Baptising him|Some ended up in a convent.
 carolingiens|2|Of which city was Gregory of Tours bishop?|Tours|Poitiers|Reims|Paris|He died in 594.
@@ -722,7 +722,7 @@ carolingiens|8|What was a manse?|Land entrusted to a family|A castle|A mill|A mo
 carolingiens|8|What was a polyptych?|A register of lands and peasants|A painting in several panels|A law|A chant|Abbot Irminon's is famous.
 carolingiens|8|For which abbey did Abbot Irminon make his polyptych?|Saint-Germain-des-Pres|Saint-Denis|Cluny|Luxeuil|It remained famous.
 carolingiens|8|What did the Capitulary de villis ask of stewards?|Keep accounts, tend animals and grow plants|Raise armies|Build churches|Teach reading|It gave very precise instructions.
-carolingiens|8|What did people eat mostly at this time?|Bread, cereal porridge and vegetables|Rice and spices|Red meat every day|Fresh fish|They also ate a little cheese and pork.
+carolingiens|8|What did peasants on a Carolingian estate mostly eat?|Bread, cereal porridge and vegetables|Rice and spices|Red meat every day|Fresh fish|They also ate a little cheese and pork.
 carolingiens|8|What was cervoise?|Barley beer|A wine|A cider|A mead|It was drunk in regions without vines.
 carolingiens|8|What were peasants' houses made of?|Wood and earth|Stone|Brick|Marble|Towns were small.
 carolingiens|8|Which equipment spread in the countryside?|Water mills|Castles|Canals|Stone bridges|They made work easier.
@@ -761,7 +761,7 @@ carolingiens|10|What did Charles the Bald do to defend himself?|He ordered bridg
 carolingiens|10|Who died in 866 fighting the Northmen?|Robert the Strong|Eudes|Gozlin|Rollo|He was a count.
 carolingiens|10|Whom did the people turn to?|Local lords|The king|The pope|The Vikings|They built castles.
 carolingiens|10|In which year did the great fleet arrive before Paris?|885|845|911|987|It numbered hundreds of ships according to Abbo.
-carolingiens|10|Where was the city of Paris at that time?|On the Ile de la Cite|On Saint Genevieve hill|On the right bank|On Montmartre|It commanded the passage between two bridges.
+carolingiens|10|Where was the heart of the city of Paris at the time of the Viking raids?|On the Ile de la Cite|On Saint Genevieve hill|On the right bank|On Montmartre|It commanded the passage between two bridges.
 carolingiens|10|Where was the treaty between Charles the Simple and Rollo signed?|At Saint-Clair-sur-Epte|At Paris|At Rouen|At Verdun|Around 911.
 carolingiens|10|What did Rollo receive on condition of defending the country?|The land of Rouen and the lower Seine|Brittany|Anjou|Picardy|He had to defend against other raiders.
 carolingiens|10|What did Rollo do after the treaty?|He was baptised|He went to England|He destroyed Rouen|He became a monk|His men became Christian Normans.
@@ -2090,7 +2090,7 @@ moines|1|To which city did his parents send him to study?|To Rome|To Naples|To M
 moines|1|Why did Benedict leave Rome?|People led a merry life there more than they studied|He was driven out|He was ill|He lacked money|He walked towards the mountains seeking God.
 moines|1|Near which town did Benedict slip into a cave?|Subiaco|Nursia|Naples|Ravenna|It lies east of Rome.
 moines|1|Who let bread down to Benedict on a rope?|The monk Romanus|A shepherd|His sister|A raven|A little bell warned him.
-moines|1|For how long did nobody know Benedict was there?|About three years|A month|Ten years|A week|Then shepherds spotted him.
+moines|1|How long does Benedict stay hidden in his cave at Subiaco without anyone knowing where he is?|About three years|A month|Ten years|A week|Then shepherds spotted him.
 moines|1|What did the shepherds first take Benedict for?|A wild beast|A brigand|A soldier|A beggar|He was dressed in skins.
 moines|1|Who told the life of Benedict?|Gregory the Great|Bede|Gregory of Tours|Einhard|He tells of the jealous priest and the poisoned bread.
 moines|1|Which animal carried off the poisoned bread?|A raven|A dog|A wolf|An eagle|It used to come and eat from Benedict's hand.

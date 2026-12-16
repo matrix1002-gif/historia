@@ -93,7 +93,7 @@ carolingiens|6|Which pope crowned Charlemagne?|Leo III|Urban II|Gregory VII|Pius
 carolingiens|6|What title did Charlemagne receive?|Emperor|Duke|Count|Pope|He revived the title of Western emperor.
 carolingiens|6|In which city did his coronation take place?|Rome|Paris|Reims|Aachen|It is the pope's city.
 carolingiens|7|Which English scholar led the palace school?|Alcuin|Colbert|Richelieu|Bede|He organised the revival of learning.
-carolingiens|7|Which script was created at this time?|Carolingian minuscule|Hieroglyphs|Cuneiform|Runes|It is the origin of our letters.
+carolingiens|7|Which script is developed around Alcuin and Charlemagne's palace school?|Carolingian minuscule|Hieroglyphs|Cuneiform|Runes|It is the origin of our letters.
 carolingiens|7|Who was educated at the palace school?|Sons of nobles and great men|Only peasants|Only women|All children|Charlemagne wanted educated people.
 carolingiens|8|What are the emperor's envoys called?|The missi dominici|The troubadours|The knights|The druids|They inspected the empire.
 carolingiens|8|What is a large Carolingian farming estate called?|A villa|A cathedral|An abbey|A fortress|It included fields and workshops.

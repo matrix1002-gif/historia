@@ -60,7 +60,7 @@ carolingiens|6|Quel pape couronne Charlemagne ?|Léon III|Urbain II|Grégoire VI
 carolingiens|6|Quel titre reçoit Charlemagne ?|Empereur|Duc|Comte|Pape|Il rétablit le titre d'empereur d'Occident.
 carolingiens|6|Dans quelle ville a lieu son couronnement ?|Rome|Paris|Reims|Aix-la-Chapelle|C'est la ville du pape.
 carolingiens|7|Quel savant anglais dirige l'école du palais ?|Alcuin|Colbert|Richelieu|Bède|Il organise le renouveau des lettres.
-carolingiens|7|Quelle écriture est créée à cette époque ?|La minuscule caroline|Les hiéroglyphes|Le cunéiforme|Les runes|Elle est à l'origine de nos lettres.
+carolingiens|7|Quelle écriture est mise au point autour d'Alcuin et de l'école du palais de Charlemagne ?|La minuscule caroline|Les hiéroglyphes|Le cunéiforme|Les runes|Elle est à l'origine de nos lettres.
 carolingiens|8|Comment appelle-t-on les envoyés de l'empereur ?|Les missi dominici|Les troubadours|Les chevaliers|Les druides|Ils contrôlent l'empire.
 carolingiens|8|Comment s'appelle un grand domaine agricole carolingien ?|Une villa|Une cathédrale|Une abbaye|Une forteresse|Il comprend des champs et des ateliers.
 carolingiens|8|Quels sont les noms des divisions de l'empire ?|Des comtés|Des départements|Des régions|Des provinces romaines|Chaque comté est dirigé par un comte.
@@ -736,7 +736,7 @@ gaule|1|Comment les Grecs appellent-ils les peuples celtes ?|Keltoi|Galli|German
 gaule|1|Comment les Romains appellent-ils les Gaulois ?|Galli|Keltoi|Helvetii|Franci|Pour les Romains, ce sont les Galli, les « Gaulois ».
 gaule|1|Dans quel pays actuel se trouve le site de La Tène ?|La Suisse|L'Autriche|L'Italie|L'Allemagne|La Tène, en Suisse, donne son nom à la seconde grande phase celte.
 gaule|1|Comment s'appellent les larges pantalons portés par les Gaulois ?|Les braies|Les toges|Les sandales|Les capes|Le Midi sera même surnommé la « Gaule à braies ».
-gaule|1|Quel géographe grec raconte que le jambon salé gaulois est exporté jusqu'en Italie ?|Strabon|Hérodote|Pythéas|Platon|Strabon décrit ce commerce de jambon salé.
+gaule|1|Selon le géographe grec Strabon, quel produit de la Gaule est exporté jusqu'en Italie ?|Le jambon salé|Le vin|Les olives|Le blé|Strabon décrit ce commerce de jambon salé.
 gaule|1|Quelle est l'activité de la plupart des Gaulois ?|Ils sont paysans|Ils sont guerriers à plein temps|Ils sont marins|Ils sont prêtres|Ils cultivent des céréales et élèvent bovins, moutons et porcs.
 gaule|1|Où la dame de Vix est-elle enterrée vers 500 av. J.-C. ?|Sur le mont Lassois, près de Châtillon-sur-Seine|Sur le mont Beuvray|Dans le port de Marseille|Près de Delphes|Cette tombe princière a été fouillée en 1953.
 gaule|1|Quelle est la contenance approximative du cratère de Vix ?|Environ 1 100 litres|Environ 11 litres|Environ 110 litres|Environ 100 000 litres|Ce vase de bronze mesure 1,64 m de haut.
@@ -1364,7 +1364,7 @@ carolingiens|10|Que fait Charles le Chauve pour se défendre ?|Il ordonne de for
 carolingiens|10|Qui meurt en 866 en combattant les Normands ?|Robert le Fort|Eudes|Gozlin|Rollon|Il est comte.
 carolingiens|10|Vers qui les populations se tournent-elles ?|Vers les seigneurs locaux|Vers le roi|Vers le pape|Vers les Vikings|Ils bâtissent des châteaux.
 carolingiens|10|En quelle année la grande flotte arrive-t-elle devant Paris ?|885|845|911|987|Elle compte des centaines de navires selon Abbon.
-carolingiens|10|Où se trouve la ville de Paris à cette époque ?|Dans l'île de la Cité|Sur la colline Sainte-Geneviève|Sur la rive droite|À Montmartre|Elle commande le passage entre deux ponts.
+carolingiens|10|Où se trouve le cœur de la ville de Paris au temps des invasions vikings ?|Dans l'île de la Cité|Sur la colline Sainte-Geneviève|Sur la rive droite|À Montmartre|Elle commande le passage entre deux ponts.
 carolingiens|10|Qui défend Paris avec le comte Eudes ?|L'évêque Gozlin|Robert le Fort|Abbon|Rollon|Il meurt en cours de route.
 carolingiens|10|Que fait l'empereur Charles le Gros devant Paris ?|Il verse de l'argent aux assaillants|Il les écrase|Il s'enfuit|Il attaque Rouen|Il les laisse remonter vers la Bourgogne.
 carolingiens|10|Qui est élu roi en 888 ?|Eudes|Charles le Gros|Rollon|Hugues Capet|C'est le premier roi de l'Ouest non carolingien.
@@ -1383,7 +1383,7 @@ carolingiens|2|Qui est assassiné en 575 ?|Sigebert|Chilpéric|Dagobert|Clotaire
 carolingiens|2|En quelle année Brunehaut tombe-t-elle aux mains de Clotaire II ?|613|575|629|687|Elle est très âgée.
 carolingiens|2|Comment Brunehaut meurt-elle, selon les récits ?|Attachée à un cheval indompté|Empoisonnée|Décapitée|Noyée|Clotaire II la fait mourir de façon atroce.
 carolingiens|2|Qui réunit les trois royaumes en 613 ?|Clotaire II|Dagobert|Pépin|Sigebert|Il doit laisser de larges pouvoirs aux grandes familles.
-carolingiens|2|Qui fait et défait les rois à cette époque ?|Les aristocrates|Les paysans|Les marchands|Les moines|C'est une constante de l'époque.
+carolingiens|2|Sous les Mérovingiens, qui fait et défait les rois ?|Les aristocrates|Les paysans|Les marchands|Les moines|C'est une constante de l'époque.
 carolingiens|2|Que signifie couper les cheveux d'un prince ?|Le priver de ses droits au trône|L'honorer|Le marier|Le baptiser|Certains ont fini au couvent.
 carolingiens|2|De quelle ville Grégoire de Tours est-il évêque ?|Tours|Poitiers|Reims|Paris|Il meurt en 594.
 carolingiens|2|À quoi l'Histoire des Francs ressemble-t-elle ?|À un roman noir|À un traité de droit|À un livre de prières|À un recueil de lois|Elle mêle miracles, ruses de palais et crimes.
@@ -1517,7 +1517,7 @@ carolingiens|8|Qu'est-ce qu'un manse ?|Une terre confiée à une famille|Un châ
 carolingiens|8|Qu'est-ce qu'un polyptyque ?|Un registre de terres et de paysans|Un tableau en plusieurs volets|Une loi|Un chant|Celui de l'abbé Irminon est célèbre.
 carolingiens|8|Pour quelle abbaye l'abbé Irminon fait-il son polyptyque ?|Saint-Germain-des-Prés|Saint-Denis|Cluny|Luxeuil|Il est resté célèbre.
 carolingiens|8|Que demande le Capitulaire de villis aux intendants ?|Tenir des comptes, soigner les animaux et cultiver des plantes|Lever des armées|Construire des églises|Enseigner la lecture|Il donne des consignes très précises.
-carolingiens|8|Que mange-t-on surtout à cette époque ?|Du pain, des bouillies de céréales et des légumes|Du riz et des épices|De la viande rouge chaque jour|Du poisson frais|On mange aussi un peu de fromage et de porc.
+carolingiens|8|Que mangent surtout les paysans d'un domaine carolingien ?|Du pain, des bouillies de céréales et des légumes|Du riz et des épices|De la viande rouge chaque jour|Du poisson frais|On mange aussi un peu de fromage et de porc.
 carolingiens|8|Qu'est-ce que la cervoise ?|Une bière d'orge|Un vin|Un cidre|Un hydromel|On en boit dans les régions sans vigne.
 carolingiens|8|En quoi sont faites les maisons des paysans ?|En bois et en terre|En pierre|En brique|En marbre|Les villes sont petites.
 carolingiens|8|Quel équipement se multiplie dans les campagnes ?|Les moulins à eau|Les châteaux forts|Les canaux|Les ponts de pierre|Ils facilitent le travail.
@@ -2940,7 +2940,7 @@ moines|1|Dans quelle ville ses parents l'envoient-ils étudier ?|À Rome|À Napl
 moines|1|Pourquoi Benoît quitte-t-il Rome ?|On y mène joyeuse vie plus qu'on n'y étudie|Il est chassé|Il est malade|Il manque d'argent|Il marche vers la montagne en quête de Dieu.
 moines|1|Près de quelle ville Benoît se glisse-t-il dans une grotte ?|Subiaco|Nursie|Naples|Ravenne|Elle se trouve à l'est de Rome.
 moines|1|Qui descend du pain à Benoît au bout d'une corde ?|Le moine Romain|Un berger|Sa sœur|Un corbeau|Une clochette l'avertit.
-moines|1|Pendant combien de temps personne ne sait-il que Benoît est là ?|Environ trois ans|Un mois|Dix ans|Une semaine|Puis des bergers l'aperçoivent.
+moines|1|Combien de temps Benoît reste-t-il caché dans sa grotte de Subiaco sans que personne ne sache où il se trouve ?|Environ trois ans|Un mois|Dix ans|Une semaine|Puis des bergers l'aperçoivent.
 moines|1|Pour quoi les bergers prennent-ils d'abord Benoît ?|Pour une bête sauvage|Pour un brigand|Pour un soldat|Pour un mendiant|Il est vêtu de peaux.
 moines|1|Qui raconte la vie de Benoît ?|Grégoire le Grand|Bède|Grégoire de Tours|Éginhard|Il évoque le prêtre jaloux et le pain empoisonné.
 moines|1|Quel animal emporte le pain empoisonné ?|Un corbeau|Un chien|Un loup|Un aigle|Il avait l'habitude de venir manger à la main de Benoît.

@@ -93,7 +93,7 @@ carolingiens|6|Quel pape couronne Charlemagne ?|Léon III|Urbain II|Grégoire VI
 carolingiens|6|Quel titre reçoit Charlemagne ?|Empereur|Duc|Comte|Pape|Il rétablit le titre d'empereur d'Occident.
 carolingiens|6|Dans quelle ville a lieu son couronnement ?|Rome|Paris|Reims|Aix-la-Chapelle|C'est la ville du pape.
 carolingiens|7|Quel savant anglais dirige l'école du palais ?|Alcuin|Colbert|Richelieu|Bède|Il organise le renouveau des lettres.
-carolingiens|7|Quelle écriture est créée à cette époque ?|La minuscule caroline|Les hiéroglyphes|Le cunéiforme|Les runes|Elle est à l'origine de nos lettres.
+carolingiens|7|Quelle écriture est mise au point autour d'Alcuin et de l'école du palais de Charlemagne ?|La minuscule caroline|Les hiéroglyphes|Le cunéiforme|Les runes|Elle est à l'origine de nos lettres.
 carolingiens|7|Qui reçoit l'éducation de l'école du palais ?|Les fils de nobles et de grands|Seulement les paysans|Seulement les femmes|Tous les enfants|Charlemagne veut des gens instruits.
 carolingiens|8|Comment appelle-t-on les envoyés de l'empereur ?|Les missi dominici|Les troubadours|Les chevaliers|Les druides|Ils contrôlent l'empire.
 carolingiens|8|Comment s'appelle un grand domaine agricole carolingien ?|Une villa|Une cathédrale|Une abbaye|Une forteresse|Il comprend des champs et des ateliers.
