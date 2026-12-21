@@ -20,7 +20,16 @@
   var ROUND_S = 60;
 
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function colsFor(n) { return n <= 4 ? 2 : n <= 6 ? 3 : n <= 16 ? 4 : n <= 20 ? 5 : 6; }
+  var VARIANTS = 8;   /* 12 symboles x 8 teintes = 96 paires différentes : de quoi aller très loin */
+  function layout(board, n) {
+    var W = board.clientWidth || 340, H = board.clientHeight || 520, gap = n > 30 ? 6 : 10, best = null;
+    for (var c = 2; c <= 12; c++) {
+      var w = Math.min(150, (W - gap * (c - 1)) / c), h = w * 1.2, rows = Math.ceil(n / c);
+      if (rows * h + gap * (rows - 1) <= H && (!best || w > best.w)) best = { c: c, w: w, gap: gap };
+    }
+    if (!best) { var c2 = Math.ceil(Math.sqrt(n * 0.8 * W / H)); best = { c: c2, w: Math.max(24, (W - gap * (c2 - 1)) / c2), gap: gap }; }
+    board.style.setProperty("--cols", best.c); board.style.setProperty("--cw", best.w + "px"); board.style.setProperty("--gap", best.gap + "px");
+  }
 
   function create(root, o) {
     o = o || {};
@@ -33,17 +42,17 @@
 
     function deal() {
       round++;
-      var pairs = Math.min(12, round), ids = shuffle(ICONS.map(function (_, i) { return i; })).slice(0, pairs), deck = [];
-      ids.forEach(function (id) { deck.push(id, id); });
+      var pairs = Math.min(ICONS.length * VARIANTS, round), pool = [], deck = [];
+      for (var v = 0; v < VARIANTS; v++) shuffle(ICONS.map(function (_, i) { return i; })).forEach(function (i) { pool.push({ id: i, v: v }); });
+      pool.slice(0, pairs).forEach(function (k) { deck.push(k, { id: k.id, v: k.v }); });
       shuffle(deck);
-      cards = deck.map(function (id) { return { id: id, done: false }; });
+      cards = deck.map(function (k) { return { id: k.id, v: k.v, key: k.id + "-" + k.v, done: false }; });
       open = []; lock = false; left = pairs; deadline = performance.now() + ROUND_S * 1000; lastTick = performance.now();
       $("mm-r").textContent = round; $("mm-p").textContent = left;
-      board.style.setProperty("--cols", colsFor(deck.length));
-      board.setAttribute("data-n", deck.length);
+      layout(board, deck.length);
       board.innerHTML = cards.map(function (c, i) {
         var ic = ICONS[c.id];
-        return '<button class="mm-card" data-i="' + i + '" aria-label="' + L("Carte", "Card") + ' ' + (i + 1) + '"><span class="mm-in"><span class="mm-bk">' + BACK + '</span><span class="mm-fr" style="color:' + ic.c + '">' + ic.s + "</span></span></button>";
+        return '<button class="mm-card" data-i="' + i + '" aria-label="' + L("Carte", "Card") + ' ' + (i + 1) + '"><span class="mm-in"><span class="mm-bk">' + BACK + '</span><span class="mm-fr" style="color:' + ic.c + ';filter:hue-rotate(' + (c.v * 47) + 'deg)">' + ic.s + (c.v ? '<em class="mm-pip">' + new Array(c.v + 1).join("•") + "</em>" : "") + "</span></span></button>";
       }).join("");
     }
 
@@ -58,7 +67,7 @@
       var el = board.children[i]; el.classList.add("up"); open.push(i); sfx("tap");
       if (open.length < 2) return;
       var a = open[0], b = open[1];
-      if (cards[a].id === cards[b].id) {
+      if (cards[a].key === cards[b].key) {
         cards[a].done = cards[b].done = true; left--; $("mm-p").textContent = left; open = [];
         var ea = board.children[a], eb = board.children[b];
         setTimeout(function () { ea.classList.add("ok"); eb.classList.add("ok"); }, 180);
@@ -66,7 +75,7 @@
         if (left === 0) {
           sfx("fanfare");
           var done = round;
-          pop(L("Manche ", "Round ") + done + L(" réussie ✓", " cleared ✓"), L("Cartes : ", "Cards: ") + (Math.min(12, done + 1) * 2));
+          pop(L("Manche ", "Round ") + done + L(" réussie ✓", " cleared ✓"), L("Cartes : ", "Cards: ") + ((done + 1) * 2));
           setTimeout(function () { if (!dead && !over) deal(); }, 380);
         } else sfx("good");
       } else {
@@ -95,6 +104,7 @@
       if (o.onEnd) o.onEnd({ rounds: rounds, reached: round, pairsLeft: left });
     }
 
+    window.addEventListener("resize", function () { if (!dead && cards.length) layout(board, cards.length); });
     board.addEventListener("click", function (e) { var b = e.target.closest(".mm-card"); if (b) pick(+b.getAttribute("data-i")); });
     var api = {
       start: function () { if (dead) return; over = false; running = true; round = 0; root.querySelectorAll(".mm-pop").forEach(function (n) { n.remove(); }); deal(); clearInterval(timer); timer = setInterval(tick, 100); },

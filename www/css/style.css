@@ -1076,8 +1076,8 @@ body[data-tab="medals"] .medal, body[data-tab="medals"] li { border-left: 5px so
 .mm-time span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 16px; color: #2b1d0e; }
 .mm-low .mm-time i { background: linear-gradient(90deg, #b3303f, #e0584a); }
 .mm-low .mm-time span { color: #fff; }
-.mm-board { flex: 1; display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; align-content: center; align-items: center; justify-content: center; max-width: 560px; width: 100%; margin: 0 auto; }
-.mm-card { position: relative; width: 100%; max-width: 150px; justify-self: center; aspect-ratio: 5 / 6; padding: 0; border: 0; background: none; perspective: 700px; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.mm-board { flex: 1; display: grid; grid-template-columns: repeat(var(--cols, 2), var(--cw, 100px)); gap: var(--gap, 10px); align-content: center; align-items: center; justify-content: center; width: 100%; margin: 0 auto; min-height: 0; }
+.mm-card { position: relative; width: var(--cw, 100px); height: calc(var(--cw, 100px) * 1.2); justify-self: center; padding: 0; border: 0; background: none; perspective: 700px; cursor: pointer; -webkit-user-select: none; user-select: none; }
 .mm-in { position: absolute; inset: 0; transition: transform .35s ease; transform-style: preserve-3d; }
 .mm-card.up .mm-in, .mm-card.ok .mm-in { transform: rotateY(180deg); }
 .mm-bk, .mm-fr { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
@@ -1092,3 +1092,5 @@ body[data-tab="medals"] .medal, body[data-tab="medals"] li { border-left: 5px so
 .mm-pop small { display: block; margin-top: 4px; color: #f4e6c0; font-size: 16px; text-shadow: 0 2px 8px #000; }
 @keyframes mmpop { 0% { opacity: 0; transform: scale(.7); } 20% { opacity: 1; transform: scale(1.05); } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-12px); } }
 .mm-menu .df-menu-art svg { width: 100%; height: 100%; }
+
+.mm-pip { position: absolute; right: 6%; bottom: 2%; font-style: normal; font-size: 12px; line-height: 1; letter-spacing: -1px; color: #7a5818; filter: hue-rotate(0deg); }
