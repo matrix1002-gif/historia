@@ -638,9 +638,9 @@
   window.addEventListener("popstate", (e) => {
     const st = e.state || { name: "home" };
     closeSheet();
-    if (st.name === "quiz" || st.name === "result" || st.name === "tgame" || st.name === "tresult" || st.name === "defense" || st.name === "run") {
+    if (st.name === "quiz" || st.name === "result" || st.name === "tgame" || st.name === "tresult" || st.name === "defense" || st.name === "run" || st.name === "memory") {
       T = null;
-      view = (st.name === "defense" || st.name === "run") ? { name: "jeux" } : { name: "home" };
+      view = (st.name === "defense" || st.name === "run" || st.name === "memory") ? { name: "jeux" } : { name: "home" };
       history.replaceState({ name: view.name }, "");
     } else {
       view = st;
@@ -684,6 +684,7 @@
   const render = () => {
     if (view.name !== "defense" && DF) { flushGames(); if (DF.game) DF.game.destroy(); DF = null; }
     if (view.name !== "run" && RN) { flushGames(); if (RN.game) RN.game.destroy(); RN = null; }
+    if (view.name !== "memory" && MM) { flushGames(); if (MM.game) MM.game.destroy(); MM = null; }
     window.scrollTo(0, 0);
     document.body.classList.remove("has-tabs");
     setTint();
@@ -701,6 +702,7 @@
     if (view.name === "tgame" && T) return ($app.innerHTML = tgameScreen());
     if (view.name === "defense" && DF) { $app.innerHTML = defenseScreen(); return dfAttach(); }
     if (view.name === "run" && RN) { $app.innerHTML = runScreen(); return rnAttach(); }
+    if (view.name === "memory" && MM) { $app.innerHTML = memoryScreen(); return mmAttach(); }
     if (view.name === "tresult" && TR) { $app.innerHTML = tresultScreen(); return celebrateT(); }
     if (view.name === "gallery") return ($app.innerHTML = withTabs(galleryScreen(), "gallery"));
     if (view.name === "medals") return ($app.innerHTML = withTabs(medalsScreen(), "medals"));
@@ -927,6 +929,7 @@
   function flushGames() {
     try {
       if (DF && DF.game && DF.game._state) { const s0 = DF.game._state(); if (s0.over) dfRec({ score: s0.score, win: s0.score >= 200 }); }
+      if (MM && MM.game && MM.game._state) { const s2 = MM.game._state(); if (s2.over) mmRec({ rounds: s2.rounds }); }
       if (RN && RN.game && RN.game._state) { const s1 = RN.game._state(); if (s1.over) rnRec({ score: s1.finalScore, meters: Math.floor(s1.dist) }); }
     } catch (e) { /* ignoré */ }
   }
@@ -992,6 +995,75 @@
       <div><h2>${L2("La Fuite !", "The Escape!")}</h2>
       <p>${L2("Révolutionnaire poursuivi par la garde royale, cours dans les rues de Paris : esquive, saute, glisse… Une course sans fin, de plus en plus rapide !", "A revolutionary hunted by the royal guard, run through the streets of Paris: dodge, jump, slide… An endless chase that keeps getting faster!")}</p>
       <button class="btn btn-gold" data-act="rnstart">${L2("Jouer", "Play")}</button>${rec}</div></section>`;
+  }
+
+  /* ===== Mémoire du Royaume (paires de cartes) ===== */
+  let MM = null;
+  const mmStats = () => (S.stats.memory = Object.assign({ plays: 0, best: 0 }, S.stats.memory));
+  function mmRec(r) {
+    const st = mmStats(), g = MM && MM.game;
+    if (g && g._c) return;
+    if (g) g._c = 1;
+    st.plays++;
+    if (r.rounds > st.best) { st.best = r.rounds; if (g) g._rec = 1; }
+    save();
+  }
+  function startMemory() {
+    if (!window.HistoriaMemory) return;
+    sfx("tap");
+    MM = { game: null, phase: "intro" };
+    go("memory", {}, view.name === "memory" ? "replace" : "push");
+  }
+  function mmIntro() {
+    const st = mmStats();
+    return `<div class="df-card"><h2>${L2("Mémoire du Royaume", "Memory of the Kingdom")}</h2>
+      <p>${L2("Retrouve les paires de cartes à thème de l'Histoire de France. Manche 1 : 2 cartes, manche 2 : 4 cartes, puis 6, 8, 10… Tu n'as qu'une minute par manche, et rien n'est montré avant !", "Find the pairs of French-history cards. Round 1: 2 cards, round 2: 4 cards, then 6, 8, 10… You only get one minute per round, and nothing is shown beforehand!")}</p>
+      <button class="btn btn-gold" data-act="mmgo">${L2("Jouer", "Play")}</button>
+      <button class="btn btn-line" data-act="mmquit">${L2("Retour", "Back")}</button>
+      ${st.plays ? `<small class="df-rec">${L2(`Record : ${st.best} manche${st.best > 1 ? "s" : ""}`, `Best: ${st.best} round${st.best > 1 ? "s" : ""}`)}</small>` : ""}</div>`;
+  }
+  function mmEnd(r) {
+    mmRec(r);
+    const rec = !!(MM && MM.game && MM.game._rec);
+    const xp = Math.min(30, r.rounds * 3);
+    if (xp) { S.xp += xp; save(); }
+    if (window.HistoriaAds) window.HistoriaAds.quizFinished();
+    if (rec && r.rounds > 0) Art.confetti();
+    const over = document.getElementById("df-over");
+    if (!over) return;
+    over.innerHTML = `<div class="df-card df-end lose"><h2>${L2("Le temps est écoulé !", "Time's up!")}</h2>
+      <p class="df-big">${r.rounds} <small>${L2(r.rounds > 1 ? "manches réussies" : "manche réussie", r.rounds > 1 ? "rounds cleared" : "round cleared")}</small>${rec ? ` <em>${L2("Nouveau record !", "New record!")}</em>` : ""}</p>
+      <p>${xp ? `<b>+${xp} XP</b>` : L2("Réessaie : la mémoire se travaille !", "Try again: memory can be trained!")}</p>
+      <div class="stack"><button class="btn btn-gold" data-act="mmgo">${L2("Rejouer", "Play again")}</button><button class="btn btn-line" data-act="mmquit">${L2("Retour au menu Jeux", "Back to the Games menu")}</button></div></div>`;
+    over.hidden = false;
+  }
+  function mmMake() {
+    return window.HistoriaMemory.create(document.getElementById("mm-root"), { lang: EN ? "en" : "fr", sfx, buzz, onEnd: (r) => { if (MM) { MM.phase = "end"; mmEnd(r); } } });
+  }
+  function mmAttach() {
+    if (!document.getElementById("mm-root") || !MM) return;
+    MM.game = mmMake();
+    const over = document.getElementById("df-over");
+    if (over) { over.innerHTML = mmIntro(); over.hidden = false; }
+  }
+  function mmGo() {
+    if (!MM || !MM.game) return;
+    const over = document.getElementById("df-over");
+    if (over) over.hidden = true;
+    MM.phase = "play";
+    MM.game.destroy();
+    MM.game = mmMake();
+    MM.game.start();
+  }
+  const memoryScreen = () => `<div class="screen dfscreen mmscreen" id="memory"><button class="df-back" data-act="mmquit" aria-label="${L2("Retour", "Back")}">${UI.back}<span>${L2("Retour", "Back")}</span></button>
+    <div class="df-wrap"><div class="mm-root" id="mm-root"></div><div class="df-over" id="df-over"></div></div></div>`;
+  function memCard() {
+    const st = (S.stats && S.stats.memory) || { plays: 0, best: 0 };
+    const rec = st.plays ? `<small class="mz-rec">${L2(`Record : ${st.best} manche${st.best > 1 ? "s" : ""}`, `Best: ${st.best} round${st.best > 1 ? "s" : ""}`)}</small>` : "";
+    return `<section class="df-menu mm-menu"><div class="df-menu-art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="6" y="14" width="24" height="32" rx="4" fill="#3d2f7a" stroke="#d5ab4a" stroke-width="2.500"/><rect x="34" y="18" width="24" height="32" rx="4" fill="#fff3d2" stroke="#b0862a" stroke-width="2.500" transform="rotate(8 46 34)"/><path d="M46 26l3 6 6 1-4.500 4 1.500 7-6-3.500L40 44l1.500-7L37 33l6-1z" fill="#2f4fa8"/><path d="M18 24c-2 3-2.600 6-1.500 9l-3-2.300c-1.300 2.300-.4 4.700 2.400 5.200L15 39h6l-1.900-3.100c2.800-.5 3.700-2.900 2.400-5.200L18.500 33c1.100-3 .5-6-1.500-9z" fill="#f3dc92" transform="translate(1 1)"/></svg></div>
+      <div><h2>${L2("Mémoire du Royaume", "Memory of the Kingdom")}</h2>
+      <p>${L2("Retrouve les paires cachées : 2 cartes, puis 4, 6, 8… Tu n'as qu'une minute par manche !", "Find the hidden pairs: 2 cards, then 4, 6, 8… You only have one minute per round!")}</p>
+      <button class="btn btn-gold" data-act="mmstart">${L2("Jouer", "Play")}</button>${rec}</div></section>`;
   }
 
   function homeScreen() {
@@ -1477,6 +1549,7 @@
       <p class="intro-line quiz-intro">${L2("Des mini-jeux pour te détendre en traversant l'Histoire. Les quiz, eux, sont dans l'onglet « Quiz ».", "Mini-games to unwind while travelling through history. Quizzes are in the “Quiz” tab.")}</p>
       ${defenseCard()}
       ${runCard()}
+      ${memCard()}
       <button class="btn btn-line" data-act="bdopen" data-k="defense">${L2("Classement des jeux", "Games leaderboard")}</button>
     </div>`;
   }
@@ -1801,6 +1874,9 @@
       case "tmuteall": { const m = allMuted(); S.music = m; S.sound = m; save(); applyMusic(); document.querySelectorAll(".snd-btn").forEach((b) => { b.innerHTML = UI.sound(!allMuted()); }); if (!m) {} else sfx("tap"); break; }
       case "dfgo": dfGo(); break;
       case "rnstart": startRun(); break;
+      case "mmstart": startMemory(); break;
+      case "mmgo": mmGo(); break;
+      case "mmquit": if (!MM || MM.phase !== "play" || confirm(L2("Quitter la partie ?", "Leave the game?"))) { flushGames(); if (MM && MM.game) MM.game.destroy(); MM = null; back(); } break;
       case "rngo": rnGo(); break;
       case "rnquit": if (!RN || RN.phase !== "play" || confirm(L2("Quitter la partie ?", "Leave the game?"))) { flushGames(); if (RN && RN.game) RN.game.destroy(); RN = null; back(); } break;
       case "dfquit": if (!DF || DF.phase !== "play" || confirm(L2("Quitter la partie ?", "Leave the game?"))) { flushGames(); if (DF && DF.game) DF.game.destroy(); DF = null; back(); } break;

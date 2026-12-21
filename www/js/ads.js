@@ -53,14 +53,14 @@
       AdMob.addListener("interstitialAdFailedToShow", function () { hot = false; window.dispatchEvent(new Event("historia:adhide")); prepare(); });
       ready = true;
       prepare();
-      if ((wanted !== "quiz" && wanted !== "tgame" && wanted !== "defense" && wanted !== "run")) showBanner();
+      if ((wanted !== "quiz" && wanted !== "tgame" && wanted !== "defense" && wanted !== "run" && wanted !== "memory")) showBanner();
     } catch (e) { /* les publicités sont facultatives : l'application continue sans */ }
   }
 
   window.HistoriaAds = {
     screen: function (name) {
       wanted = name;
-      if (name === "quiz" || name === "tgame" || name === "defense" || name === "run") hideBanner(); else showBanner();
+      if (name === "quiz" || name === "tgame" || name === "defense" || name === "run" || name === "memory") hideBanner(); else showBanner();
     },
     quizFinished: function () {
       done++;
