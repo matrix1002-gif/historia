@@ -1007,6 +1007,7 @@
     st.plays++;
     if (r.rounds > st.best) { st.best = r.rounds; if (g) g._rec = 1; }
     save();
+    if (window.HistoriaBoard && window.HistoriaBoard.enabled()) window.HistoriaBoard.submit(st.best, "memory");
   }
   function startMemory() {
     if (!window.HistoriaMemory) return;
@@ -1017,8 +1018,9 @@
   function mmIntro() {
     const st = mmStats();
     return `<div class="df-card"><h2>${L2("Mémoire du Royaume", "Memory of the Kingdom")}</h2>
-      <p>${L2("Retrouve les paires de cartes à thème de l'Histoire de France. Manche 1 : 2 cartes, manche 2 : 4 cartes, puis 6, 8, 10… sans limite ! Tu n'as qu'une minute par manche, et rien n'est montré avant !", "Find the pairs of French-history cards. Round 1: 2 cards, round 2: 4 cards, then 6, 8, 10… You only get one minute per round, and nothing is shown beforehand!")}</p>
+      <p>${L2("Retrouve les paires de cartes à thème de l'Histoire de France. Manche 1 : 2 cartes, manche 2 : 4 cartes, puis 6, 8, 10… sans limite ! Tu n'as qu'une minute par manche, et rien n'est montré avant !", "Find the pairs of French-history cards. Round 1: 2 cards, round 2: 4 cards, then 6, 8, 10… without limit! You only get one minute per round, and nothing is shown beforehand!")}</p>
       <button class="btn btn-gold" data-act="mmgo">${L2("Jouer", "Play")}</button>
+      <button class="btn btn-line" data-act="bdopen" data-k="memory">${L2("Classement", "Leaderboard")}</button>
       <button class="btn btn-line" data-act="mmquit">${L2("Retour", "Back")}</button>
       ${st.plays ? `<small class="df-rec">${L2(`Record : ${st.best} manche${st.best > 1 ? "s" : ""}`, `Best: ${st.best} round${st.best > 1 ? "s" : ""}`)}</small>` : ""}</div>`;
   }
@@ -1034,7 +1036,7 @@
     over.innerHTML = `<div class="df-card df-end lose"><h2>${L2("Le temps est écoulé !", "Time's up!")}</h2>
       <p class="df-big">${r.rounds} <small>${L2(r.rounds > 1 ? "manches réussies" : "manche réussie", r.rounds > 1 ? "rounds cleared" : "round cleared")}</small>${rec ? ` <em>${L2("Nouveau record !", "New record!")}</em>` : ""}</p>
       <p>${xp ? `<b>+${xp} XP</b>` : L2("Réessaie : la mémoire se travaille !", "Try again: memory can be trained!")}</p>
-      <div class="stack"><button class="btn btn-gold" data-act="mmgo">${L2("Rejouer", "Play again")}</button><button class="btn btn-line" data-act="mmquit">${L2("Retour au menu Jeux", "Back to the Games menu")}</button></div></div>`;
+      <div class="stack"><button class="btn btn-gold" data-act="mmgo">${L2("Rejouer", "Play again")}</button><button class="btn btn-line" data-act="bdopen" data-k="memory">${L2("Classement", "Leaderboard")}</button><button class="btn btn-line" data-act="mmquit">${L2("Retour au menu Jeux", "Back to the Games menu")}</button></div></div>`;
     over.hidden = false;
   }
   function mmMake() {
@@ -1063,7 +1065,7 @@
     return `<section class="df-menu mm-menu"><div class="df-menu-art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="6" y="14" width="24" height="32" rx="4" fill="#3d2f7a" stroke="#d5ab4a" stroke-width="2.500"/><rect x="34" y="18" width="24" height="32" rx="4" fill="#fff3d2" stroke="#b0862a" stroke-width="2.500" transform="rotate(8 46 34)"/><path d="M46 26l3 6 6 1-4.500 4 1.500 7-6-3.500L40 44l1.500-7L37 33l6-1z" fill="#2f4fa8"/><path d="M18 24c-2 3-2.600 6-1.500 9l-3-2.300c-1.300 2.300-.4 4.700 2.400 5.200L15 39h6l-1.900-3.100c2.800-.5 3.700-2.900 2.400-5.200L18.500 33c1.100-3 .5-6-1.500-9z" fill="#f3dc92" transform="translate(1 1)"/></svg></div>
       <div><h2>${L2("Mémoire du Royaume", "Memory of the Kingdom")}</h2>
       <p>${L2("Retrouve les paires cachées : 2 cartes, puis 4, 6, 8… Tu n'as qu'une minute par manche !", "Find the hidden pairs: 2 cards, then 4, 6, 8… You only have one minute per round!")}</p>
-      <button class="btn btn-gold" data-act="mmstart">${L2("Jouer", "Play")}</button>${rec}</div></section>`;
+      <button class="btn btn-gold" data-act="mmstart">${L2("Jouer", "Play")}</button> <button class="btn btn-line" data-act="bdopen" data-k="memory">${L2("Classement", "Leaderboard")}</button>${rec}</div></section>`;
   }
 
   function homeScreen() {
@@ -1593,10 +1595,10 @@
 
   /* ---- Classement en ligne (top 10, quiz « Tous les thèmes ») ---- */
   let BD = { mode: "in", kind: "all", list: null, msg: "", busy: false, me: undefined };
-  const KINDS = ["all", "defense", "run"];
-  const kindLabel = (k) => (k === "defense" ? L2("Conquête", "Conquest") : k === "run" ? L2("La Fuite", "The Escape") : "Quiz");
-  const kindBest = (k) => (k === "defense" ? ((S.stats.defense || {}).best || 0) : k === "run" ? ((S.stats.run || {}).best || 0) : ((S.rec.all || {}).earn || 0));
-  const kindFmt = (k, n) => (k === "defense" ? `${n} ${EN ? "territories" : "territoires"}` : k === "run" ? `${n} ${EN ? "points" : "points"}` : fmtEcus(n));
+  const KINDS = ["all", "defense", "run", "memory"];
+  const kindLabel = (k) => (k === "defense" ? L2("Conquête", "Conquest") : k === "run" ? L2("La Fuite", "The Escape") : k === "memory" ? L2("Mémoire", "Memory") : "Quiz");
+  const kindBest = (k) => (k === "defense" ? ((S.stats.defense || {}).best || 0) : k === "run" ? ((S.stats.run || {}).best || 0) : k === "memory" ? ((S.stats.memory || {}).best || 0) : ((S.rec.all || {}).earn || 0));
+  const kindFmt = (k, n) => (k === "defense" ? `${n} ${EN ? "territories" : "territoires"}` : k === "run" ? `${n} ${EN ? "points" : "points"}` : k === "memory" ? `${n} ${EN ? (n > 1 ? "rounds" : "round") : (n > 1 ? "manches" : "manche")}` : fmtEcus(n));
   const submitAll = () => { const B = window.HistoriaBoard; return B && B.enabled() ? Promise.all(KINDS.map((k) => B.submit(kindBest(k), k))) : Promise.resolve(); };
   const fbErr = (e) => {
     const c = (e && (e.code || e.message)) || "";

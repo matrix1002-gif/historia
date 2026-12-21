@@ -18,7 +18,7 @@
     return ready;
   }
   function user() { return auth && auth.currentUser ? { uid: auth.currentUser.uid, name: auth.currentUser.displayName || "" } : null; }
-  var COLL = { all: "board", defense: "board_defense", run: "board_run" };
+  var COLL = { all: "board", defense: "board_defense", run: "board_run", memory: "board_memory" };
   function coll(k) { return COLL[k] || "board"; }
   function clean(n) { return String(n || "").replace(/[<>&"']/g, "").trim().slice(0, 16); }
   function signUp(email, pass, name) {
