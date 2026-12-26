@@ -1065,7 +1065,7 @@
     return `<section class="df-menu mm-menu"><div class="df-menu-art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="6" y="14" width="24" height="32" rx="4" fill="#3d2f7a" stroke="#d5ab4a" stroke-width="2.500"/><rect x="34" y="18" width="24" height="32" rx="4" fill="#fff3d2" stroke="#b0862a" stroke-width="2.500" transform="rotate(8 46 34)"/><path d="M46 26l3 6 6 1-4.500 4 1.500 7-6-3.500L40 44l1.500-7L37 33l6-1z" fill="#2f4fa8"/><path d="M18 24c-2 3-2.600 6-1.500 9l-3-2.300c-1.300 2.300-.4 4.700 2.400 5.200L15 39h6l-1.900-3.100c2.800-.5 3.700-2.900 2.400-5.200L18.500 33c1.100-3 .5-6-1.500-9z" fill="#f3dc92" transform="translate(1 1)"/></svg></div>
       <div><h2>${L2("Mémoire du Royaume", "Memory of the Kingdom")}</h2>
       <p>${L2("Retrouve les paires cachées : 2 cartes, puis 4, 6, 8… Tu n'as qu'une minute par manche !", "Find the hidden pairs: 2 cards, then 4, 6, 8… You only have one minute per round!")}</p>
-      <button class="btn btn-gold" data-act="mmstart">${L2("Jouer", "Play")}</button> <button class="btn btn-line" data-act="bdopen" data-k="memory">${L2("Classement", "Leaderboard")}</button>${rec}</div></section>`;
+      <button class="btn btn-gold" data-act="mmstart">${L2("Jouer", "Play")}</button>${rec}</div></section>`;
   }
 
   function homeScreen() {
