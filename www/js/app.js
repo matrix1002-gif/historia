@@ -1020,7 +1020,6 @@
     return `<div class="df-card"><h2>${L2("Mémoire du Royaume", "Memory of the Kingdom")}</h2>
       <p>${L2("Retrouve les paires de cartes à thème de l'Histoire de France. Manche 1 : 2 cartes, manche 2 : 4 cartes, puis 6, 8, 10… sans limite ! Tu n'as qu'une minute par manche, et rien n'est montré avant !", "Find the pairs of French-history cards. Round 1: 2 cards, round 2: 4 cards, then 6, 8, 10… without limit! You only get one minute per round, and nothing is shown beforehand!")}</p>
       <button class="btn btn-gold" data-act="mmgo">${L2("Jouer", "Play")}</button>
-      <button class="btn btn-line" data-act="bdopen" data-k="memory">${L2("Classement", "Leaderboard")}</button>
       <button class="btn btn-line" data-act="mmquit">${L2("Retour", "Back")}</button>
       ${st.plays ? `<small class="df-rec">${L2(`Record : ${st.best} manche${st.best > 1 ? "s" : ""}`, `Best: ${st.best} round${st.best > 1 ? "s" : ""}`)}</small>` : ""}</div>`;
   }

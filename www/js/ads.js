@@ -37,7 +37,7 @@
   }
   function prepare() {
     if (!ready) return;
-    AdMob.prepareInterstitial({ adId: ADS.INTERSTITIAL_ID, isTesting: ADS.TEST }).then(function () { hot = true; }).catch(function () { hot = false; });
+    AdMob.prepareInterstitial({ adId: ADS.INTERSTITIAL_ID, isTesting: ADS.TEST }).then(function () { hot = true; }).catch(function () { hot = false; setTimeout(prepare, 45000); });
   }
 
   async function start() {
@@ -64,6 +64,7 @@
     },
     quizFinished: function () {
       done++;
+      if (ready && !hot) prepare();
       if (ready && hot && !adFree() && done % ADS.EVERY_N_QUIZ === 0) {
         // La musique du jeu se tait pendant la publicité, puis reprend à sa fermeture.
         window.dispatchEvent(new Event("historia:adshow"));
